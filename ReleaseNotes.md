@@ -1,3 +1,6 @@
+# 1.5.0-b
+- Upgrade
+
 # 1.5.0-a
 - Upgrade
 - Fix for Cosmos

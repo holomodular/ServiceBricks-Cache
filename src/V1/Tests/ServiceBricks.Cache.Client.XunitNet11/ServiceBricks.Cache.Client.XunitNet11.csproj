@@ -41,7 +41,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\ServiceBricks.Cache.XunitNet10\ServiceBricks.Cache.XunitNet10.csproj" />
+	  <ProjectReference Include="..\ServiceBricks.Cache.XunitNet11\ServiceBricks.Cache.XunitNet11.csproj" />
 	</ItemGroup>
 
 </Project>
