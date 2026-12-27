@@ -12,7 +12,7 @@ namespace WebApp.Extensions
         {
             services.AddControllers().AddNewtonsoftJson();
             services.AddRazorPages();
-            services.AddControllersWithViews().AddRazorRuntimeCompilation();
+            services.AddControllersWithViews();
             services.AddCors();
 
             // Add Authorization, disable all security policies
@@ -42,7 +42,7 @@ namespace WebApp.Extensions
                 options.AssumeDefaultVersionWhenUnspecified = true;
                 options.DefaultApiVersion = new ApiVersion(1, 0);
                 options.ReportApiVersions = true;
-            });
+            }).AddMvc();
             apiVersioningBuilder.AddApiExplorer(options =>
             {
                 options.GroupNameFormat = "'v'VVV";

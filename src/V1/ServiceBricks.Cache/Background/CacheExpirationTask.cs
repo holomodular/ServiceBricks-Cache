@@ -58,7 +58,7 @@ namespace ServiceBricks.Cache
                     .Build();
 
                 // AI: Query for expired cache data.
-                var respExpired = await _dataApiService.QueryAsync(query);
+                var respExpired = await _dataApiService.ServiceQueryAsync(query);
                 if (respExpired.Error || respExpired.Item == null || respExpired.Item.List == null || respExpired.Item.List.Count == 0)
                     return;
 

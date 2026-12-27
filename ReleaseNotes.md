@@ -1,3 +1,7 @@
+# 1.5.0-a
+- Upgrade
+- Fix for Cosmos
+
 # 1.4.0
 - Rollup Release
 

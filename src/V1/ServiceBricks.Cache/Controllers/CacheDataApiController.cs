@@ -20,8 +20,9 @@ namespace ServiceBricks.Cache
         /// <param name="apiOptions"></param>
         public CacheDataApiController(
             ICacheDataApiService cacheDataApiService,
-            IOptions<ApiOptions> apiOptions)
-            : base(cacheDataApiService, apiOptions)
+            IOptions<ApiOptions> apiOptions,
+            IBusinessRuleService businessRuleService)
+            : base(cacheDataApiService, apiOptions, businessRuleService)
         {
             _cacheDataApiService = cacheDataApiService;
         }

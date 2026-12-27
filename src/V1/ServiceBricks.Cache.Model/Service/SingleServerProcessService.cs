@@ -30,7 +30,7 @@ namespace ServiceBricks.Cache
         /// </summary>
         /// <param name="processName"></param>
         /// <returns></returns>
-        public virtual async Task<bool> ShouldThisServerRunForProcessAsync(string processName)
+        public virtual async Task<bool> ShouldThisServerRunForProcessAsync(string processName, CancellationToken cancellationToken = default)
         {
             // AI: Get the server name
             string hostname = Dns.GetHostName();
@@ -44,7 +44,7 @@ namespace ServiceBricks.Cache
                 .Build();
 
             // AI: Query the cache data
-            var respQuery = await _cacheDataApiService.QueryAsync(request);
+            var respQuery = await _cacheDataApiService.ServiceQueryAsync(request, cancellationToken);
             if (respQuery.Error || respQuery.Item == null)
                 return false;
 
@@ -55,7 +55,7 @@ namespace ServiceBricks.Cache
                 {
                     CacheKey = keyName,
                     CacheValue = hostname
-                });
+                }, cancellationToken);
                 return respCreate.Success;
             }
 
@@ -65,7 +65,7 @@ namespace ServiceBricks.Cache
             // AI: If the value is the same as the server name, update the record so heartbeat updatedate is changed and return success
             if (string.Compare(existingItem.CacheValue, hostname, true) == 0)
             {
-                var respUpdate = await _cacheDataApiService.UpdateAsync(existingItem);
+                var respUpdate = await _cacheDataApiService.UpdateAsync(existingItem, cancellationToken);
                 return respUpdate.Success;
             }
 
@@ -75,7 +75,7 @@ namespace ServiceBricks.Cache
             {
                 // AI: Update the record with the new server name
                 existingItem.CacheValue = hostname;
-                var respUpdate = await _cacheDataApiService.UpdateAsync(existingItem);
+                var respUpdate = await _cacheDataApiService.UpdateAsync(existingItem, cancellationToken);
                 return respUpdate.Success;
             }
 

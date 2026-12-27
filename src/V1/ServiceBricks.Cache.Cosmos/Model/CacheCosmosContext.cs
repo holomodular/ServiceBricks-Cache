@@ -44,10 +44,6 @@ namespace ServiceBricks.Cache.Cosmos
         /// <param name="optionsBuilder"></param>
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-#if NET8_0_OR_GREATER
-            optionsBuilder.ConfigureWarnings(w => w.Ignore(CosmosEventId.SyncNotSupported));
-#endif
-
             base.OnConfiguring(optionsBuilder);
         }
 

@@ -26,8 +26,8 @@ namespace ServiceBricks.Cache.Cosmos
 
             // AI: Add module business rules
             CacheCosmosModuleAddRule.Register(BusinessRuleRegistry.Instance);
-            ModuleSetStartedRule<CacheCosmosModule>.Register(BusinessRuleRegistry.Instance);
-            EntityFrameworkCoreDatabaseEnsureCreatedRule<CacheModule, CacheCosmosContext>.Register(BusinessRuleRegistry.Instance);
+            EntityFrameworkCoreDatabaseEnsureCreatedAsyncRule<CacheModule, CacheCosmosContext>.Register(BusinessRuleRegistry.Instance);
+            ModuleSetStartedAsyncRule<CacheCosmosModule>.Register(BusinessRuleRegistry.Instance);            
 
             return services;
         }

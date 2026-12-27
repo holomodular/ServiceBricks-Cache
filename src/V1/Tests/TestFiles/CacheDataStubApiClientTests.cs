@@ -37,7 +37,8 @@ namespace ServiceBricks.Xunit
 
             var apioptions = new OptionsWrapper<ApiOptions>(new ApiOptions() { ReturnResponseObject = false });
             var apiservice = serviceProvider.GetRequiredService<ICacheDataApiService>();
-            var controller = new CacheDataApiController(apiservice, apioptions);
+            var businessRuleService = serviceProvider.GetRequiredService<IBusinessRuleService>();
+            var controller = new CacheDataApiController(apiservice, apioptions, businessRuleService);
             var handler = new ApiClientTests.CustomGenericHttpClientHandler<CacheDataDto>(controller);
             var clientHandlerFactory = new CacheDataHttpClientFactory(handler);
             return new CacheDataApiClient(
@@ -62,7 +63,8 @@ namespace ServiceBricks.Xunit
 
             var apioptions = new OptionsWrapper<ApiOptions>(new ApiOptions() { ReturnResponseObject = true });
             var apiservice = serviceProvider.GetRequiredService<ICacheDataApiService>();
-            var controller = new CacheDataApiController(apiservice, apioptions);
+            var businessRuleService = serviceProvider.GetRequiredService<IBusinessRuleService>();
+            var controller = new CacheDataApiController(apiservice, apioptions, businessRuleService);
             var handler = new ApiClientTests.CustomGenericHttpClientHandler<CacheDataDto>(controller);
             var clientHandlerFactory = new CacheDataHttpClientFactory(handler);
             return new CacheDataApiClient(

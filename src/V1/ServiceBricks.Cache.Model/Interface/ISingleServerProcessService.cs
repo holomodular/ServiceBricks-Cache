@@ -15,6 +15,6 @@
         /// </summary>
         /// <param name="processName"></param>
         /// <returns></returns>
-        Task<bool> ShouldThisServerRunForProcessAsync(string processName);
+        Task<bool> ShouldThisServerRunForProcessAsync(string processName, CancellationToken cancellationToken = default);
     }
 }

@@ -103,13 +103,13 @@ namespace ServiceBricks.Xunit
         public override IApiController<CacheDataDto> GetController(IServiceProvider serviceProvider)
         {
             var options = new OptionsWrapper<ApiOptions>(new ApiOptions() { ReturnResponseObject = false, ExposeSystemErrors = true });
-            return new CacheDataApiController(serviceProvider.GetRequiredService<ICacheDataApiService>(), options);
+            return new CacheDataApiController(serviceProvider.GetRequiredService<ICacheDataApiService>(), options, serviceProvider.GetRequiredService<IBusinessRuleService>());
         }
 
         public override IApiController<CacheDataDto> GetControllerReturnResponse(IServiceProvider serviceProvider)
         {
             var options = new OptionsWrapper<ApiOptions>(new ApiOptions() { ReturnResponseObject = true, ExposeSystemErrors = true });
-            return new CacheDataApiController(serviceProvider.GetRequiredService<ICacheDataApiService>(), options);
+            return new CacheDataApiController(serviceProvider.GetRequiredService<ICacheDataApiService>(), options, serviceProvider.GetRequiredService<IBusinessRuleService>());
         }
 
         public override IApiClient<CacheDataDto> GetClient(IServiceProvider serviceProvider)
