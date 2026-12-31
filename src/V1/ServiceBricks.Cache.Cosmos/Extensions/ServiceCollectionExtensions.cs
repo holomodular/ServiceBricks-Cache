@@ -26,7 +26,11 @@ namespace ServiceBricks.Cache.Cosmos
 
             // AI: Add module business rules
             CacheCosmosModuleAddRule.Register(BusinessRuleRegistry.Instance);
+
+            // AI: Async creation should use parent module, in case of parent module rules
             EntityFrameworkCoreDatabaseEnsureCreatedAsyncRule<CacheModule, CacheCosmosContext>.Register(BusinessRuleRegistry.Instance);
+
+            // AI: Set the module started async
             ModuleSetStartedAsyncRule<CacheCosmosModule>.Register(BusinessRuleRegistry.Instance);            
 
             return services;

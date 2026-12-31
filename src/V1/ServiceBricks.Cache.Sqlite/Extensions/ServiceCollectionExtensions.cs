@@ -25,9 +25,9 @@ namespace ServiceBricks.Cache.Sqlite
             ModuleRegistry.Instance.Register(CacheSqliteModule.Instance);
 
             // AI: Add module business rules
-            CacheSqliteModuleAddRule.Register(BusinessRuleRegistry.Instance);
+            CacheSqliteModuleAddRule.Register(BusinessRuleRegistry.Instance);            
+            SqliteDatabaseMigrationRule<CacheSqliteModule, CacheSqliteContext>.Register(BusinessRuleRegistry.Instance);
             ModuleSetStartedRule<CacheSqliteModule>.Register(BusinessRuleRegistry.Instance);
-            SqliteDatabaseMigrationRule<CacheModule, CacheSqliteContext>.Register(BusinessRuleRegistry.Instance);
 
             return services;
         }

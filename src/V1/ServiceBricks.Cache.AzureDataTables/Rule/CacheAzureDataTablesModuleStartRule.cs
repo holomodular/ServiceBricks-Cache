@@ -24,7 +24,7 @@ namespace ServiceBricks.Cache.AzureDataTables
         public static void Register(IBusinessRuleRegistry registry)
         {
             registry.Register(
-                typeof(ModuleStartEvent<CacheModule>),
+                typeof(ModuleStartEvent<CacheAzureDataTablesModule>),
                 typeof(CacheAzureDataTablesModuleStartRule));
         }
 
@@ -34,7 +34,7 @@ namespace ServiceBricks.Cache.AzureDataTables
         public static void UnRegister(IBusinessRuleRegistry registry)
         {
             registry.UnRegister(
-                typeof(ModuleStartEvent<CacheModule>),
+                typeof(ModuleStartEvent<CacheAzureDataTablesModule>),
                 typeof(CacheAzureDataTablesModuleStartRule));
         }
 
@@ -53,7 +53,7 @@ namespace ServiceBricks.Cache.AzureDataTables
                 response.AddMessage(ResponseMessage.CreateError(LocalizationResource.PARAMETER_MISSING, "context"));
                 return response;
             }
-            var e = context.Object as ModuleStartEvent<CacheModule>;
+            var e = context.Object as ModuleStartEvent<CacheAzureDataTablesModule>;
             if (e == null || e.DomainObject == null || e.ApplicationBuilder == null)
             {
                 response.AddMessage(ResponseMessage.CreateError(LocalizationResource.PARAMETER_MISSING, "context"));

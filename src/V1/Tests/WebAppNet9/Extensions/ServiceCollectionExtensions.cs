@@ -18,7 +18,7 @@ namespace WebApp.Extensions
             // Add Authorization, disable all security policies
             services.AddAuthorization(options =>
             {
-                //Add Built-in Security Policies
+                // Disable Built-in Security Policies for testing
                 options.AddPolicy(ServiceBricksConstants.SECURITY_POLICY_ADMIN, policy =>
                     policy.RequireAssertion(context => true));
 

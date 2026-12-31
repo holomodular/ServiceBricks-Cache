@@ -21,7 +21,9 @@ namespace ServiceBricks.Cache
 
             // AI: Add module business rules
             CacheModuleAddRule.Register(BusinessRuleRegistry.Instance);
-            ModuleSetStartedRule<CacheModule>.Register(BusinessRuleRegistry.Instance);
+
+            // AI: Set the module started async
+            ModuleSetStartedAsyncRule<CacheModule>.Register(BusinessRuleRegistry.Instance);
 
             return services;
         }

@@ -1,3 +1,11 @@
+# 1.5.0-e
+- Upgrade
+- Fix for ordering ServiceCollectionExtensions
+
+# 1.5.0-d
+- Upgrade
+- Fix for ordering ServiceCollectionExtensions
+
 # 1.5.0-c
 - Upgrade
 

@@ -24,8 +24,8 @@ namespace ServiceBricks.Cache.MongoDb
             ModuleRegistry.Instance.Register(CacheMongoDbModule.Instance);
 
             // AI: Add module business rules
-            CacheMongoDbModuleAddRule.Register(BusinessRuleRegistry.Instance);
             MongoDbGuidSerializerStandardRule.Register(BusinessRuleRegistry.Instance);
+            CacheMongoDbModuleAddRule.Register(BusinessRuleRegistry.Instance);            
             ModuleSetStartedRule<CacheMongoDbModule>.Register(BusinessRuleRegistry.Instance);
 
             return services;
